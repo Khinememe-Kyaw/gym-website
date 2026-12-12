@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athletics Gym | Membership Registration</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- header and nav bar -->
+  <header class="top-header">
+    <div class="page-wrap header-row">
+      <a href="index.html" class="logo-link">
+        <img src="images/logo.png" alt="Athletics Gym logo" class="logo-img">
+        <div>
+          <span class="gym-title">Athletics Gym</span>
+          <span class="gym-sub">Forged Strength. Community Driven.</span>
+        </div>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-item">About Us</a></li>
+          <li><a href="register.html" class="nav-item active">Membership</a></li>
+          <li><a href="creativity.html" class="nav-item">Workout Lab</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- different plans offered -->
+    <section class="plans-box">
+      <h1>Membership Plans & Policies</h1>
+      <p>Compare the different month-to-month options before you sign up.</p>
+
+      <div class="plans-grid">
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th scope="col">Plan</th>
+              <th scope="col">Monthly Price</th>
+              <th scope="col">What's Included</th>
+              <th scope="col">Cancellation Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Basic</th>
+              <td>$49 / mo</td>
+              <td>Full Open Gym access, locker rooms, 1 fitness assessment</td>
+              <td>Cancel anytime</td>
+            </tr>
+            <tr>
+              <th scope="row">Premium</th>
+              <td>$89 / mo</td>
+              <td>Open Gym, unlimited group classes, sauna & cold plunge</td>
+              <td>Cancel anytime</td>
+            </tr>
+            <tr>
+              <th scope="row">Student</th>
+              <td>$39 / mo</td>
+              <td>Full Open Gym access (valid student ID required)</td>
+              <td>Cancel anytime</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <figure class="side-photo">
+          <img src="images/gym-floor.jpg" alt="Athletics Gym workout floor" class="trainer-img">
+          <figcaption>All memberships include a free 45-minute onboarding session.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- form for membership -->
+    <section class="form-box">
+      <h2>Join Athletics Gym</h2>
+      <p>Fill out all the fields below.</p>
+
+      <div id="form-feedback"></div>
+
+      <form id="registration-form" action="#" method="post" novalidate>
+        <fieldset>
+          <legend>Personal Information</legend>
+
+          <div class="input-row">
+            <label for="full-name">Full Name *</label>
+            <input type="text" id="full-name" name="fullName" placeholder="Firstname Lastname" required>
+            <span class="error-msg" id="error-full-name"></span>
+          </div>
+
+          <div class="input-row">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <span class="error-msg" id="error-email"></span>
+          </div>
+
+          <div class="input-row">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="123-456-7890" required>
+            <span class="error-msg" id="error-phone"></span>
+          </div>
+
+          <div class="input-row">
+            <label for="age">Age (16-99) *</label>
+            <input type="number" id="age" name="age" min="16" max="99" placeholder="25" required>
+            <span class="error-msg" id="error-age"></span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Membership & Training Details</legend>
+
+          <div class="input-row">
+            <label for="membership-type">Membership Type *</label>
+            <select id="membership-type" name="membershipType" required>
+              <option value="">Select a Membership Plan</option>
+              <option value="Basic">Basic ($49/month)</option>
+              <option value="Premium">Premium ($89/month)</option>
+              <option value="Student">Student ($39/month)</option>
+              <option value="Pass">10-Visit Pass ($120)</option>
+            </select>
+            <p id="plan-price-preview" class="price-text"></p>
+            <span class="error-msg" id="error-membership-type"></span>
+          </div>
+
+          <div class="input-row">
+            <label for="start-date">Preferred Start Date *</label>
+            <input type="date" id="start-date" name="startDate" required>
+            <span class="error-msg" id="error-start-date"></span>
+          </div>
+
+          <div class="input-row">
+            <label for="workout-time">Preferred Training Time *</label>
+            <select id="workout-time" name="workoutTime" required>
+              <option value="">-- Choose Preferred Time --</option>
+              <option value="Early Morning">Early Morning (5:00 AM - 9:00 AM)</option>
+              <option value="Midday">Midday (9:00 AM - 4:00 PM)</option>
+              <option value="Evening">Evening (4:00 PM - 11:00 PM)</option>
+            </select>
+            <span class="field-error" id="error-workout-time"></span>
+          </div>
+
+          <div class="input-row">
+            <label for="fitness-goals">Fitness Goals (minimum 10 characters) *</label>
+            <textarea id="fitness-goals" name="fitnessGoals" rows="4" placeholder="Describe what you want to achieve (e.g., build strength, improve endurance, learn Olympic lifts)..." required></textarea>
+            <span class="error-msg" id="error-fitness-goals"></span>
+          </div>
+
+          <div class="input-row check-row">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">I agree to the Athletics Gym Terms & Conditions and facility safety waiver. *</label>
+            <span class="error-msg" id="error-terms"></span>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="main-btn">Join Now</button>
+      </form>
+    </section>
+  </main>
+<!-- credits for all the images used -->
+  <div class="page-wrap credits-box">
+    <p class="credits-text">
+      <strong>Image Credits:</strong>
+      Logo photo by <a href="https://pixabay.com/vectors/body-builder-bodybuilding-7320519/" target="_blank" rel="noopener">Mohamed_hassan</a> on Pixabay |
+      Hero photo by <a href="https://pixabay.com/photos/training-muscles-arms-blonde-828726/" target="_blank" rel="noopener">scottwebb</a> on Pixabay |
+      Trainers photo by <a href="https://pixabay.com/photos/woman-personal-trainer-fitness-2260736/" target="_blank" rel="noopener">Anonymous Photographer</a> on Pixabay |
+      Gym floor photo by <a href="https://pixabay.com/photos/sports-fitness-training-athletic-2266395/" target="_blank" rel="noopener">Anonymous Photographer</a> on Pixabay |
+      Trainer 1 by <a href="https://pixabay.com/photos/man-exercise-fitness-gym-dumbbells-2604149/" target="_blank" rel="noopener">StockSnapr</a> on Pixabay |
+      Trainer 2 photo by <a href="https://pixabay.com/photos/adult-gym-athlete-dark-energy-1850925/" target="_blank" rel="noopener">Pexels</a> on Pixabay |
+      Trainer 3 photo by <a href="https://pixabay.com/photos/man-person-power-strength-strong-1282232/" target="_blank" rel="noopener">Pexels</a> on Pixabay.
+    </p>
+  </div>
+
+  <footer class="bottom-footer">
+    <div class="page-wrap">
+      <p>&copy; 2026 Athletics Gym. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
