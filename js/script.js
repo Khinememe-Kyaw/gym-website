@@ -74,7 +74,6 @@ let galleryPhotos = [
 // returns the price based on which plan they pick
 function getPlanPrice(planName) {
   let price = 0;
-  let oneTimeFees = 15;
   switch (planName) {
     case "Basic":
       price = 49;
@@ -91,7 +90,7 @@ function getPlanPrice(planName) {
     default:
       price = 0;
   }
-  return price + oneTimeFees;
+  return price;
 }
 
 // form validation for register.html
